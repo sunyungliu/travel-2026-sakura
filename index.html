@@ -6,15 +6,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <style>
     :root {
-      --bg: #050816;
-      --bg-card: #0b1020;
-      --accent: #ff89c0;
-      --accent-soft: rgba(255,137,192,0.2);
-      --text-main: #f5f5f5;
-      --text-sub: #a0aec0;
-      --border-soft: #2d3748;
-      --chip-bg: #1a202c;
-      --chip-active: #ff89c0;
+      --bg-page: #f5f5f7;
+      --bg-app: #ffffff;
+      --bg-card: #ffffff;
+      --accent: #f97373;
+      --accent-soft: rgba(249, 115, 115, 0.12);
+      --text-main: #111827;
+      --text-sub: #6b7280;
+      --border-soft: #e5e7eb;
+      --chip-bg: #f3f4f6;
+      --chip-active: #f97373;
     }
 
     * {
@@ -25,7 +26,7 @@
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
         "PingFang TC", "Microsoft JhengHei", sans-serif;
-      background: radial-gradient(circle at top, #1a2236 0, #050816 55%);
+      background: radial-gradient(circle at top, #ffe4ec 0, #f5f5f7 45%, #e5e7eb 100%);
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
@@ -37,18 +38,19 @@
     .app {
       max-width: 1120px;
       width: 100%;
-      background: rgba(5, 8, 22, 0.9);
+      background: rgba(255, 255, 255, 0.96);
       border-radius: 24px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(15, 23, 42, 0.04);
+      box-shadow: 0 18px 45px rgba(148, 163, 184, 0.45);
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
 
     header {
-      padding: 16px 20px 8px;
+      padding: 16px 20px 10px;
       border-bottom: 1px solid var(--border-soft);
+      background: linear-gradient(120deg, #fff7fb 0, #ffffff 50%, #e0f2fe 100%);
     }
 
     header h1 {
@@ -57,11 +59,11 @@
       letter-spacing: 0.06em;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
     header h1 span.emoji {
-      font-size: 24px;
+      font-size: 26px;
     }
 
     header .sub {
@@ -80,26 +82,27 @@
     }
 
     header .meta-chip {
-      padding: 4px 8px;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(15, 23, 42, 0.06);
     }
 
     .content {
       display: flex;
-      min-height: 480px;
-      max-height: calc(100vh - 140px);
+      min-height: 520px;
+      max-height: calc(100vh - 150px);
       overflow: hidden;
+      background: var(--bg-app);
     }
 
     /* 左側日期列表 */
     .sidebar {
-      width: 240px;
+      width: 250px;
       border-right: 1px solid var(--border-soft);
       display: flex;
       flex-direction: column;
-      background: linear-gradient(180deg, #050816 0, #090f1f 100%);
+      background: #f9fafb;
     }
 
     .filter-bar {
@@ -108,6 +111,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
+      background: #fef2f2;
     }
 
     .filter-chip {
@@ -115,7 +119,7 @@
       padding: 4px 10px;
       border-radius: 999px;
       background: var(--chip-bg);
-      border: 1px solid rgba(255,255,255,0.06);
+      border: 1px solid rgba(15, 23, 42, 0.06);
       color: var(--text-sub);
       cursor: pointer;
       transition: all 0.18s ease;
@@ -131,11 +135,11 @@
     .day-list {
       flex: 1;
       overflow-y: auto;
-      padding: 4px 8px 8px;
+      padding: 6px 8px 10px;
     }
 
     .day-item {
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 8px 10px;
       margin: 4px 0;
       cursor: pointer;
@@ -144,16 +148,17 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
+      background: transparent;
     }
 
     .day-item:hover {
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(249, 250, 251, 0.9);
     }
 
     .day-item.active {
-      background: rgba(255, 137, 192, 0.12);
+      background: #ffffff;
       border-color: var(--accent);
-      box-shadow: 0 0 0 1px rgba(255, 137, 192, 0.3);
+      box-shadow: 0 8px 18px rgba(249, 115, 115, 0.18);
     }
 
     .day-date {
@@ -172,7 +177,7 @@
     .day-badges {
       display: flex;
       gap: 4px;
-      margin-top: 3px;
+      margin-top: 4px;
       flex-wrap: wrap;
     }
 
@@ -180,8 +185,13 @@
       font-size: 10px;
       padding: 2px 6px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-sub);
+      background: #eef2ff;
+      color: #4f46e5;
+    }
+
+    .badge.badge-transport {
+      background: #dcfce7;
+      color: #15803d;
     }
 
     /* 右側內容 */
@@ -189,7 +199,7 @@
       flex: 1;
       padding: 16px 18px 18px;
       overflow-y: auto;
-      background: radial-gradient(circle at top left, #1f2937 0, #050816 55%);
+      background: linear-gradient(180deg, #ffffff 0, #f9fafb 40%, #e5e7eb 100%);
     }
 
     .day-header {
@@ -197,7 +207,7 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 12px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .day-header-main {
@@ -218,31 +228,35 @@
     }
 
     .day-header-sub {
-      font-size: 12px;
+      font-size: 13px;
       color: var(--accent);
     }
 
     .cards-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-      gap: 12px;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+      gap: 14px;
+      align-items: flex-start;
     }
 
     .card {
       background: var(--bg-card);
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 18px;
+      border: 1px solid rgba(15, 23, 42, 0.06);
       padding: 12px 14px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 10px 24px rgba(148, 163, 184, 0.35);
     }
 
     .card h3 {
       margin: 0 0 4px;
       font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .card h4 {
-      margin: 0 0 8px;
+      margin: 4px 0 6px;
       font-size: 13px;
       color: var(--text-sub);
       font-weight: 500;
@@ -259,8 +273,8 @@
       font-size: 11px;
       padding: 3px 8px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: var(--chip-bg);
+      border: 1px solid rgba(15, 23, 42, 0.06);
       color: var(--text-sub);
     }
 
@@ -300,7 +314,7 @@
     .tag-row span {
       padding: 2px 7px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
+      background: #f3f4f6;
     }
 
     .empty-state {
@@ -309,7 +323,85 @@
       margin-top: 8px;
     }
 
-    @media (max-width: 800px) {
+    .hero-image {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 8px;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .transport-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .transport-list li {
+      margin-bottom: 4px;
+    }
+
+    .transport-mode {
+      font-weight: 600;
+      color: #2563eb;
+      margin-right: 4px;
+    }
+
+    .transport-mode.car {
+      color: #15803d;
+    }
+    .transport-mode.bus {
+      color: #d97706;
+    }
+    .transport-mode.plane {
+      color: #7c3aed;
+    }
+    .transport-mode.walk {
+      color: #ea580c;
+    }
+
+    .weather-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .weather-icon {
+      font-size: 22px;
+    }
+
+    .weather-temp-range {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .weather-city {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .weather-live {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .wear-tip {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    @media (max-width: 900px) {
       .content {
         flex-direction: column;
         max-height: none;
@@ -326,7 +418,7 @@
         padding-bottom: 8px;
       }
       .day-item {
-        min-width: 140px;
+        min-width: 150px;
         margin-right: 6px;
       }
       .main {
@@ -348,8 +440,8 @@
       <div class="sub">4/1（三）－ 4/11（六） · 4 大 2 小（1 歲＋3 歲） · 東京 JR 赤羽 & 郡山 & 仙台</div>
       <div class="meta-row">
         <div class="meta-chip">親子推車友善行程</div>
-        <div class="meta-chip">以電車＋新幹線＋自駕為主</div>
-        <div class="meta-chip">以公園與輕鬆步道為主，避免過長步行</div>
+        <div class="meta-chip">東京電車＋新幹線 · 東北自駕＋大眾運輸</div>
+        <div class="meta-chip">以公園、樂園、輕鬆步道為主</div>
       </div>
     </header>
 
@@ -373,7 +465,41 @@
   </div>
 
   <script>
-    // === 行程資料 ===
+    // ================== 1. OpenWeather 設定 ==================
+    // 如果你想啟用「真實即時天氣」，請：
+    // 1. 到 https://openweathermap.org/ 申請帳號並取得 API key
+    // 2. 把下面字串換成你的 key，例如：const OPENWEATHER_API_KEY = "abcd1234...";
+    const OPENWEATHER_API_KEY = "在這裡填入你的 OpenWeather API Key";
+
+    // 依城市設定：用來查氣候區間＆ API 城市座標
+    const cityWeatherConfig = {
+      tokyo: {
+        name: "東京",
+        lat: 35.6895,
+        lon: 139.6917,
+        climate: "10–18°C",
+        baseWear:
+          "薄長袖上衣＋薄外套或風衣，下身長褲。早晚偏涼，小孩建議再備一件帽 T。"
+      },
+      koriyama: {
+        name: "郡山 / 會津",
+        lat: 37.4000,
+        lon: 140.3800,
+        climate: "5–15°C",
+        baseWear:
+          "長袖＋針織或刷毛外套，下身長褲。建議小孩備帽子、圍巾，山區風大時要加一件保暖層。"
+      },
+      sendai: {
+        name: "仙台周邊",
+        lat: 38.2682,
+        lon: 140.8694,
+        climate: "7–16°C",
+        baseWear:
+          "薄毛衣或長袖＋防風外套。白天活動 OK，但傍晚在公園或海邊仍偏涼。"
+      }
+    };
+
+    // ================== 2. 行程資料 ==================
     const itineraryData = [
       {
         id: 1,
@@ -385,6 +511,26 @@
         transport: "電車＋飛機",
         stay: "東京 JR 赤羽站（民宿）",
         focus: ["抵達日", "公園放電", "推車友善"],
+        cityKey: "tokyo",
+        imageUrl:
+          "https://source.unsplash.com/featured/?ueno,park,Tokyo,cherryblossom",
+        segments: [
+          {
+            mode: "plane",
+            label: "飛機",
+            text: "桃園機場 → 東京成田機場（桃園 08:30 起飛，約 12:55 抵達）。"
+          },
+          {
+            mode: "train",
+            label: "電車",
+            text: "成田機場 → JR 赤羽站，可搭成田特快或 Skyliner＋山手線／京濱東北線，依實際班次選擇。"
+          },
+          {
+            mode: "train",
+            label: "電車＋步行",
+            text: "赤羽 → 上野站（JR 京濱東北線或宇都宮線），再步行至上野恩賜公園。"
+          }
+        ],
         kidNotes: [
           "抵達當天讓 1 歲與 3 歲多休息，上野公園可以視精神狀況機動調整。",
           "建議在機場就幫小孩換好尿布、簡單吃點心，避免移動中情緒大爆發。",
@@ -401,6 +547,26 @@
         transport: "電車",
         stay: "東京 JR 赤羽站（民宿）",
         focus: ["樂園日", "排隊時間控管"],
+        cityKey: "tokyo",
+        imageUrl:
+          "https://source.unsplash.com/featured/?tokyo,disneyland,castle",
+        segments: [
+          {
+            mode: "train",
+            label: "電車",
+            text: "赤羽 → 東京站（JR 宇都宮線／高崎線），東京站 → 舞濱站（JR 京葉線）。"
+          },
+          {
+            mode: "walk",
+            label: "步行",
+            text: "舞濱站出站步行約 5–10 分鐘抵達東京迪士尼樂園。"
+          },
+          {
+            mode: "train",
+            label: "電車",
+            text: "晚上依原路線返回赤羽。"
+          }
+        ],
         kidNotes: [
           "以遊行、表演、旋轉木馬、小小世界等溫和設施為主，避免太刺激或太久的排隊。",
           "提早規劃午睡時間，可以找餐廳角落或嬰兒休息室讓 1 歲寶睡一下。",
@@ -417,6 +583,26 @@
         transport: "電車",
         stay: "東京 JR 赤羽站（民宿）",
         focus: ["櫻花公園", "親水空間", "推車友善"],
+        cityKey: "tokyo",
+        imageUrl:
+          "https://source.unsplash.com/featured/?cherry,blossom,park,Tokyo",
+        segments: [
+          {
+            mode: "train",
+            label: "電車",
+            text: "赤羽 → 王子站（JR 京濱東北線），步行或搭都電荒川線前往飛鳥山公園。"
+          },
+          {
+            mode: "walk",
+            label: "步行",
+            text: "飛鳥山公園周邊步行前往無音親水公園與王子神社，皆在同一帶，可依體力調整。"
+          },
+          {
+            mode: "train",
+            label: "電車",
+            text: "王子站 → 赤羽站（JR 京濱東北線）。"
+          }
+        ],
         kidNotes: [
           "飛鳥山公園有滑梯與遊具，非常適合讓 3 歲小孩放電，推車也很好推。",
           "親水公園留意安全與保暖，春天水邊仍偏涼，不一定要讓小孩下水玩。",
@@ -433,9 +619,34 @@
         transport: "電車",
         stay: "東京 JR 赤羽站（民宿）",
         focus: ["經典賞櫻", "神社散步"],
+        cityKey: "tokyo",
+        imageUrl:
+          "https://source.unsplash.com/featured/?shinjuku,park,cherry,Tokyo",
+        segments: [
+          {
+            mode: "train",
+            label: "電車",
+            text: "赤羽 → 新宿站（JR 埼京線），步行或轉乘前往新宿御苑站。"
+          },
+          {
+            mode: "train",
+            label: "電車＋步行",
+            text: "新宿／代代木一帶 → 明治神宮（可從原宿站或明治神宮前站步行進入）。"
+          },
+          {
+            mode: "train",
+            label: "電車",
+            text: "明治神宮前／原宿 → 半藏門／九段下（東京 Metro），步行前往千鳥之淵與皇居周邊散步。"
+          },
+          {
+            mode: "train",
+            label: "電車",
+            text: "千鳥之淵周邊車站 → 赤羽站（依當時搭乘路線返回）。"
+          }
+        ],
         kidNotes: [
           "新宿御苑腹地很大，推車路線多，可選一區鋪野餐墊，讓小孩自由走跳。",
-          "明治神宮以參道散步為主，推車地面多為碎石，推起來會有點晃，注意小孩舒適度。",
+          "明治神宮參道為碎石地，推車會有點晃，留意寶寶舒適度。",
           "千鳥之淵人潮多，可以只在外圍散步，不一定要排船。"
         ]
       },
@@ -449,6 +660,31 @@
         transport: "電車",
         stay: "東京 JR 赤羽站（民宿）",
         focus: ["室內樂園", "雨備", "賞櫻街景"],
+        cityKey: "tokyo",
+        imageUrl:
+          "https://source.unsplash.com/featured/?sanrio,theme,park,japan",
+        segments: [
+          {
+            mode: "train",
+            label: "電車",
+            text: "赤羽 → 新宿 → 多摩中心站（JR／小田急線／京王線等，依當時查詢最順路線）。"
+          },
+          {
+            mode: "walk",
+            label: "步行",
+            text: "多摩中心站出站步行約 10 分鐘抵達三麗鷗彩虹樂園。"
+          },
+          {
+            mode: "train",
+            label: "電車",
+            text: "若續行目黑川：多摩中心 → 澀谷／目黑一帶，再步行前往目黑川散步。"
+          },
+          {
+            mode: "train",
+            label: "電車",
+            text: "晚間自目黑川附近車站返回赤羽。"
+          }
+        ],
         kidNotes: [
           "三麗鷗樂園為室內，非常適合作為雨天備案，也適合小小孩。",
           "若小孩在樂園玩得太累，可以直接放棄目黑川，回赤羽休息。",
@@ -462,9 +698,34 @@
         title: "東京 → 郡山 · 藤田川之櫻 · 開成山公園",
         region: "郡山",
         route: "東京 →（新幹線）→ 郡山 → 藤田川之櫻 → 開成山公園",
-        transport: "新幹線＋電車／自駕（視安排）",
+        transport: "新幹線＋電車／自駕",
         stay: "郡山大和魯內飯店",
         focus: ["移動日", "河岸櫻並木", "公園遊具"],
+        cityKey: "koriyama",
+        imageUrl:
+          "https://source.unsplash.com/featured/?river,cherryblossom,japan",
+        segments: [
+          {
+            mode: "train",
+            label: "新幹線",
+            text: "東京站 → 郡山站（東北新幹線，約 1.5 小時）。"
+          },
+          {
+            mode: "car",
+            label: "自駕／公車",
+            text: "郡山站 → 藤田川之櫻，可自租車前往或搭乘當地巴士／計程車。"
+          },
+          {
+            mode: "car",
+            label: "自駕／公車",
+            text: "藤田川 → 開成山公園，兩地距離不遠，可安排同日往返。"
+          },
+          {
+            mode: "car",
+            label: "自駕／公車",
+            text: "傍晚返回郡山市區入住飯店。"
+          }
+        ],
         kidNotes: [
           "新幹線上準備小點心與安撫玩具，盡量避開小孩固定午睡時間搭車。",
           "藤田川與開成山公園都很適合推車＋散步，但風大時請注意保暖。",
@@ -481,6 +742,26 @@
         transport: "自駕",
         stay: "郡山大和魯內飯店",
         focus: ["城跡", "枝垂櫻步道", "自駕"],
+        cityKey: "koriyama",
+        imageUrl:
+          "https://source.unsplash.com/featured/?castle,cherryblossom,japan",
+        segments: [
+          {
+            mode: "car",
+            label: "自駕",
+            text: "郡山 → 會津若松城，車程約 1 小時 15 分鐘，中途可視需要停休息站。"
+          },
+          {
+            mode: "car",
+            label: "自駕",
+            text: "會津若松城 → 日中線之枝垂櫻步道入口，沿途山區道路，留意路況與天氣。"
+          },
+          {
+            mode: "car",
+            label: "自駕",
+            text: "傍晚由日中線步道一帶開車返回郡山飯店。"
+          }
+        ],
         kidNotes: [
           "車程較長，建議安排中途休息點，讓小孩下車活動、換尿布。",
           "城內階梯較多，推車可能需要停在外圍，以背巾或抱抱方式進入部分區域。",
@@ -497,6 +778,26 @@
         transport: "自駕",
         stay: "仙台相鐵飯店",
         focus: ["經典名點", "視體力擇一深度遊"],
+        cityKey: "sendai",
+        imageUrl:
+          "https://source.unsplash.com/featured/?cherryblossom,river,Japan",
+        segments: [
+          {
+            mode: "car",
+            label: "自駕",
+            text: "郡山 → 福島市花見山公園，車程約 1 小時。"
+          },
+          {
+            mode: "car",
+            label: "自駕",
+            text: "花見山 → 一目千本櫻／船岡城址公園（二擇一或時間許可兩地），皆位於宮城縣。"
+          },
+          {
+            mode: "car",
+            label: "自駕",
+            text: "傍晚由宮城南部一路開車前往仙台市區飯店。"
+          }
+        ],
         kidNotes: [
           "兩個景點都很經典，對帶小孩的家庭來說，建議選一個重點景點，另一個當備案。",
           "花見山山徑有坡度，推車建議只在平緩區域，山徑以抱抱或背巾為主。",
@@ -513,6 +814,26 @@
         transport: "自駕",
         stay: "仙台相鐵飯店",
         focus: ["大自然", "草地放電"],
+        cityKey: "sendai",
+        imageUrl:
+          "https://source.unsplash.com/featured/?lake,park,Japan",
+        segments: [
+          {
+            mode: "car",
+            label: "自駕",
+            text: "仙台市區 → 國營陸奧森林湖畔公園，車程約 40–50 分鐘。"
+          },
+          {
+            mode: "car",
+            label: "自駕",
+            text: "公園 → 藏王周邊景點（如遠眺樹冰地區或溫泉區），山路較多，需視天候機動調整。"
+          },
+          {
+            mode: "car",
+            label: "自駕",
+            text: "傍晚自藏王開車返回仙台飯店。"
+          }
+        ],
         kidNotes: [
           "國營公園腹地大，適合鋪野餐墊、放風箏、球類遊戲，是小孩的天堂。",
           "藏王山區溫度較低，要幫 1 歲與 3 歲準備帽子與風衣。",
@@ -523,12 +844,32 @@
         id: 10,
         date: "4/10",
         weekday: "五",
-        title: "仙台水族館 · 榴岡公園（公車）",
+        title: "仙台水族館 · 榴岡公園（大眾運輸）",
         region: "仙台",
         route: "仙台站周邊 → 仙台水族館 → 榴岡公園",
         transport: "公車＋電車",
         stay: "仙台相鐵飯店",
         focus: ["室內水族館", "車站附近公園"],
+        cityKey: "sendai",
+        imageUrl:
+          "https://source.unsplash.com/featured/?aquarium,Japan",
+        segments: [
+          {
+            mode: "train",
+            label: "電車",
+            text: "仙台站 → 中野榴岡站（仙石線），步行前往仙台水族館。"
+          },
+          {
+            mode: "bus",
+            label: "公車／電車",
+            text: "水族館 → 仙台站或榴岡公園附近車站，可依當地公車或電車系統選擇。"
+          },
+          {
+            mode: "walk",
+            label: "步行",
+            text: "車站 → 榴岡公園，公園範圍大且多草地，非常適合小孩奔跑。"
+          }
+        ],
         kidNotes: [
           "水族館是非常適合雨天或收尾行程的選擇，小孩通常很買單。",
           "榴岡公園離車站不遠，可視小孩狀況決定停留時間。",
@@ -545,6 +886,26 @@
         transport: "電車＋飛機",
         stay: "— 返家日",
         focus: ["返程日", "輕鬆散步"],
+        cityKey: "sendai",
+        imageUrl:
+          "https://source.unsplash.com/featured/?sendai,city,Japan",
+        segments: [
+          {
+            mode: "walk",
+            label: "步行／輕鬆散步",
+            text: "上午可在仙台市區逛商場、買伴手禮，選擇推車好走的街區即可。"
+          },
+          {
+            mode: "train",
+            label: "電車／機場線",
+            text: "仙台站 → 仙台機場（仙台機場鐵道，車程約 25 分鐘）。"
+          },
+          {
+            mode: "plane",
+            label: "飛機",
+            text: "仙台機場 → 桃園機場（預計 17:20 起飛，20:10 抵達）。"
+          }
+        ],
         kidNotes: [
           "以購物、散步、吃好吃的為主，避免安排長距離移動。",
           "返程前再檢查推車、奶粉、尿布與哄睡用品是否都在隨身行李內。",
@@ -553,14 +914,14 @@
       }
     ];
 
-    // === 狀態 ===
+    // ================== 3. 狀態與 DOM 取得 ==================
     let activeRegion = "all";
     let activeDayId = itineraryData[0].id;
 
     const dayListEl = document.getElementById("dayList");
     const dayDetailEl = document.getElementById("dayDetail");
 
-    // 產生日列表
+    // ================== 4. UI 產生 ==================
     function renderDayList() {
       dayListEl.innerHTML = "";
       const visibleDays = itineraryData.filter(d =>
@@ -573,7 +934,6 @@
         return;
       }
 
-      // 若目前選的日子不在篩選結果內，就切到第一個
       if (!visibleDays.some(d => d.id === activeDayId)) {
         activeDayId = visibleDays[0].id;
       }
@@ -589,7 +949,7 @@
           <div class="day-title">${day.title}</div>
           <div class="day-badges">
             <span class="badge">${day.region}</span>
-            <span class="badge">${day.transport}</span>
+            <span class="badge badge-transport">${day.transport}</span>
           </div>
         `;
         div.addEventListener("click", () => {
@@ -602,10 +962,12 @@
       });
     }
 
-    // 產生日詳細資訊
     function renderDayDetail() {
       const day = itineraryData.find(d => d.id === activeDayId);
       if (!day) return;
+
+      const cityCfg = cityWeatherConfig[day.cityKey];
+
       dayDetailEl.innerHTML = `
         <div class="day-header">
           <div class="day-header-main">
@@ -616,37 +978,126 @@
         </div>
 
         <div class="cards-grid">
+          <!-- 行程＋圖片卡 -->
           <section class="card">
-            <h3>行程路線</h3>
-            <h4>今日規劃</h4>
+            <div class="hero-image">
+              <img src="${day.imageUrl}" alt="${day.title}" loading="lazy" />
+            </div>
+            <h3>行程與交通 ✈️🚄</h3>
+            <h4>今日路線</h4>
             <div class="pill-row">
               <span class="pill highlight">${day.transport}</span>
               <span class="pill">${day.region}</span>
-              ${day.focus
-                .map(f => `<span class="pill">${f}</span>`)
-                .join("")}
+              ${day.focus.map(f => `<span class="pill">${f}</span>`).join("")}
             </div>
             <p>${day.route}</p>
+
+            <h4>交通安排（景點與景點之間）</h4>
+            <ul class="transport-list">
+              ${day.segments
+                .map(
+                  seg => `
+                <li>
+                  <span class="transport-mode ${getModeClass(seg.mode)}">
+                    ${seg.label}
+                  </span>
+                  ${seg.text}
+                </li>
+              `
+                )
+                .join("")}
+            </ul>
+
             <div class="tag-row">
               <span>👨‍👩‍👧‍👦 4 大 2 小（1 歲＋3 歲）</span>
               <span>🍼 推車友善 · 可機動調整行程</span>
             </div>
           </section>
 
+          <!-- 天氣＋親子提醒卡 -->
           <section class="card">
-            <h3>住宿與親子小提醒</h3>
+            <h3>天氣與穿著建議 ☁️</h3>
+            <div class="weather-main">
+              <div class="weather-icon">🌤️</div>
+              <div>
+                <div class="weather-temp-range">
+                  四月平均：${cityCfg ? cityCfg.climate : "—"}
+                </div>
+                <div class="weather-city">
+                  主要活動區域：${cityCfg ? cityCfg.name : ""}
+                </div>
+              </div>
+            </div>
+            <p class="wear-tip">
+              基本穿著建議：${cityCfg ? cityCfg.baseWear : ""}
+            </p>
+            <div id="weather-live" class="weather-live">
+              ${
+                OPENWEATHER_API_KEY.includes("在這裡填入")
+                  ? "若想顯示即時天氣，請在程式碼上方填入 OpenWeather API Key。"
+                  : "以下為目前即時天氣（以城市為單位，接近出發日前可再查看）："
+              }
+            </div>
+
+            <h3 style="margin-top:10px;">親子小提醒 👶</h3>
             <h4>今晚住宿</h4>
             <p>🏨 ${day.stay}</p>
-            <h4>親子提醒（以 1 歲＋3 歲為主）</h4>
+            <h4>以 1 歲＋3 歲為主的注意事項</h4>
             <ul>
               ${day.kidNotes.map(n => `<li>${n}</li>`).join("")}
             </ul>
           </section>
         </div>
       `;
+
+      // 若已設定 API key，就嘗試載入即時天氣
+      if (!OPENWEATHER_API_KEY.includes("在這裡填入") && cityCfg) {
+        const liveEl = document.getElementById("weather-live");
+        loadLiveWeather(cityCfg, liveEl);
+      }
     }
 
-    // 篩選切換
+    function getModeClass(mode) {
+      switch (mode) {
+        case "car":
+          return "car";
+        case "bus":
+          return "bus";
+        case "plane":
+          return "plane";
+        case "walk":
+          return "walk";
+        default:
+          return "";
+      }
+    }
+
+    // ================== 5. 即時天氣載入 ==================
+    function loadLiveWeather(cityCfg, containerEl) {
+      containerEl.textContent = "讀取即時天氣中…";
+
+      const url = `https://api.openweathermap.org/data/2.5/weather?lat=${cityCfg.lat}&lon=${cityCfg.lon}&units=metric&lang=zh_tw&appid=${OPENWEATHER_API_KEY}`;
+
+      fetch(url)
+        .then(res => res.json())
+        .then(data => {
+          if (!data || !data.main) {
+            containerEl.textContent = "目前無法取得即時天氣，稍後再試。";
+            return;
+          }
+          const temp = Math.round(data.main.temp);
+          const desc = data.weather?.[0]?.description || "";
+          containerEl.innerHTML = `
+            目前天氣：${desc}，約 ${temp}°C。<br/>
+            建議：若低於 10°C，可幫小孩多加一件外套與帽子；若高於 18°C，可準備易穿脫的薄外套即可。
+          `;
+        })
+        .catch(() => {
+          containerEl.textContent = "目前無法取得即時天氣，稍後再試。";
+        });
+    }
+
+    // ================== 6. 篩選與初始化 ==================
     document.querySelectorAll(".filter-chip").forEach(chip => {
       chip.addEventListener("click", () => {
         document
@@ -659,7 +1110,6 @@
       });
     });
 
-    // 初始化
     renderDayList();
     renderDayDetail();
   </script>
