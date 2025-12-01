@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>2025 東京＋東北親子賞櫻行程</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-card: #0b1020;
+      --accent: #ff89c0;
+      --accent-soft: rgba(255,137,192,0.2);
+      --text-main: #f5f5f5;
+      --text-sub: #a0aec0;
+      --border-soft: #2d3748;
+      --chip-bg: #1a202c;
+      --chip-active: #ff89c0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: radial-gradient(circle at top, #1a2236 0, #050816 55%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      padding: 16px;
+    }
+
+    .app {
+      max-width: 1120px;
+      width: 100%;
+      background: rgba(5, 8, 22, 0.9);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    header {
+      padding: 16px 20px 8px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    header h1 span.emoji {
+      font-size: 24px;
+    }
+
+    header .sub {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    header .meta-row {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    header .meta-chip {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .content {
+      display: flex;
+      min-height: 480px;
+      max-height: calc(100vh - 140px);
+      overflow: hidden;
+    }
+
+    /* 左側日期列表 */
+    .sidebar {
+      width: 240px;
+      border-right: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, #050816 0, #090f1f 100%);
+    }
+
+    .filter-bar {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-chip {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      border: 1px solid rgba(255,255,255,0.06);
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .filter-chip.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .day-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 4px 8px 8px;
+    }
+
+    .day-item {
+      border-radius: 14px;
+      padding: 8px 10px;
+      margin: 4px 0;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .day-item:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .day-item.active {
+      background: rgba(255, 137, 192, 0.12);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(255, 137, 192, 0.3);
+    }
+
+    .day-date {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .day-title {
+      font-size: 12px;
+      color: var(--text-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .day-badges {
+      display: flex;
+      gap: 4px;
+      margin-top: 3px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-sub);
+    }
+
+    /* 右側內容 */
+    .main {
+      flex: 1;
+      padding: 16px 18px 18px;
+      overflow-y: auto;
+      background: radial-gradient(circle at top left, #1f2937 0, #050816 55%);
+    }
+
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .day-header-main {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: baseline;
+    }
+
+    .day-header-main h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .day-header-main .weekday {
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .day-header-sub {
+      font-size: 12px;
+      color: var(--accent);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 12px 14px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .card h3 {
+      margin: 0 0 4px;
+      font-size: 14px;
+    }
+
+    .card h4 {
+      margin: 0 0 8px;
+      font-size: 13px;
+      color: var(--text-sub);
+      font-weight: 500;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .pill {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--text-sub);
+    }
+
+    .pill.highlight {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .card p {
+      margin: 4px 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    .card ul {
+      margin: 6px 0 0 18px;
+      padding: 0;
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .card ul li {
+      margin-bottom: 4px;
+    }
+
+    .tag-row {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    .tag-row span {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .empty-state {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-top: 8px;
+    }
+
+    @media (max-width: 800px) {
+      .content {
+        flex-direction: column;
+        max-height: none;
+      }
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border-soft);
+      }
+      .day-list {
+        display: flex;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding-bottom: 8px;
+      }
+      .day-item {
+        min-width: 140px;
+        margin-right: 6px;
+      }
+      .main {
+        max-height: none;
+      }
+      .cards-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>
+        <span class="emoji">🌸</span>
+        2025 東京＋東北親子賞櫻行程
+      </h1>
+      <div class="sub">4/1（三）－ 4/11（六） · 4 大 2 小（1 歲＋3 歲） · 東京 JR 赤羽 & 郡山 & 仙台</div>
+      <div class="meta-row">
+        <div class="meta-chip">親子推車友善行程</div>
+        <div class="meta-chip">以電車＋新幹線＋自駕為主</div>
+        <div class="meta-chip">以公園與輕鬆步道為主，避免過長步行</div>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- 左側：日期＋篩選 -->
+      <aside class="sidebar">
+        <div class="filter-bar">
+          <div class="filter-chip active" data-region="all">全部地區</div>
+          <div class="filter-chip" data-region="東京">東京</div>
+          <div class="filter-chip" data-region="郡山">郡山</div>
+          <div class="filter-chip" data-region="仙台">仙台</div>
+        </div>
+        <div class="day-list" id="dayList"></div>
+      </aside>
+
+      <!-- 右側：詳細內容 -->
+      <main class="main">
+        <div id="dayDetail"></div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // === 行程資料 ===
+    const itineraryData = [
+      {
+        id: 1,
+        date: "4/1",
+        weekday: "三",
+        title: "抵達東京＋上野恩賜公園",
+        region: "東京",
+        route: "0830 桃園機場 → 1255 東京成田 → 住宿地點（JR 赤羽站）→ 上野恩賜公園",
+        transport: "電車＋飛機",
+        stay: "東京 JR 赤羽站（民宿）",
+        focus: ["抵達日", "公園放電", "推車友善"],
+        kidNotes: [
+          "抵達當天讓 1 歲與 3 歲多休息，上野公園可以視精神狀況機動調整。",
+          "建議在機場就幫小孩換好尿布、簡單吃點心，避免移動中情緒大爆發。",
+          "上野公園腹地大，不一定要走到動物園，沿路看櫻花、餵鴿子就很夠。"
+        ]
+      },
+      {
+        id: 2,
+        date: "4/2",
+        weekday: "四",
+        title: "東京迪士尼樂園",
+        region: "東京",
+        route: "赤羽 →（電車）→ 舞濱 → 東京迪士尼樂園 → 赤羽",
+        transport: "電車",
+        stay: "東京 JR 赤羽站（民宿）",
+        focus: ["樂園日", "排隊時間控管"],
+        kidNotes: [
+          "以遊行、表演、旋轉木馬、小小世界等溫和設施為主，避免太刺激或太久的排隊。",
+          "提早規劃午睡時間，可以找餐廳角落或嬰兒休息室讓 1 歲寶睡一下。",
+          "記得帶雨罩（推車＆小孩）、薄毯，排隊與看遊行時比較舒適。"
+        ]
+      },
+      {
+        id: 3,
+        date: "4/3",
+        weekday: "五",
+        title: "飛鳥山公園 · 無音親水公園 · 王子神社",
+        region: "東京",
+        route: "飛鳥山公園 → 無音親水公園 → 王子神社",
+        transport: "電車",
+        stay: "東京 JR 赤羽站（民宿）",
+        focus: ["櫻花公園", "親水空間", "推車友善"],
+        kidNotes: [
+          "飛鳥山公園有滑梯與遊具，非常適合讓 3 歲小孩放電，推車也很好推。",
+          "親水公園留意安全與保暖，春天水邊仍偏涼，不一定要讓小孩下水玩。",
+          "路程都在北區附近，可視小孩體力彈性刪減一個點。"
+        ]
+      },
+      {
+        id: 4,
+        date: "4/4",
+        weekday: "六",
+        title: "新宿御苑 · 明治神宮 · 千鳥之淵（皇居）",
+        region: "東京",
+        route: "新宿御苑 → 明治神宮 → 千鳥之淵（皇居周邊散步）",
+        transport: "電車",
+        stay: "東京 JR 赤羽站（民宿）",
+        focus: ["經典賞櫻", "神社散步"],
+        kidNotes: [
+          "新宿御苑腹地很大，推車路線多，可選一區鋪野餐墊，讓小孩自由走跳。",
+          "明治神宮以參道散步為主，推車地面多為碎石，推起來會有點晃，注意小孩舒適度。",
+          "千鳥之淵人潮多，可以只在外圍散步，不一定要排船。"
+        ]
+      },
+      {
+        id: 5,
+        date: "4/5",
+        weekday: "日",
+        title: "三麗鷗樂園 ＋ 目黑川",
+        region: "東京",
+        route: "三麗鷗彩虹樂園 → 目黑川賞櫻（視體力加減）",
+        transport: "電車",
+        stay: "東京 JR 赤羽站（民宿）",
+        focus: ["室內樂園", "雨備", "賞櫻街景"],
+        kidNotes: [
+          "三麗鷗樂園為室內，非常適合作為雨天備案，也適合小小孩。",
+          "若小孩在樂園玩得太累，可以直接放棄目黑川，回赤羽休息。",
+          "若有前往目黑川，傍晚或晚上人潮多，推車移動要特別留意。"
+        ]
+      },
+      {
+        id: 6,
+        date: "4/6",
+        weekday: "一",
+        title: "東京 → 郡山 · 藤田川之櫻 · 開成山公園",
+        region: "郡山",
+        route: "東京 →（新幹線）→ 郡山 → 藤田川之櫻 → 開成山公園",
+        transport: "新幹線＋電車／自駕（視安排）",
+        stay: "郡山大和魯內飯店",
+        focus: ["移動日", "河岸櫻並木", "公園遊具"],
+        kidNotes: [
+          "新幹線上準備小點心與安撫玩具，盡量避開小孩固定午睡時間搭車。",
+          "藤田川與開成山公園都很適合推車＋散步，但風大時請注意保暖。",
+          "這天移動量大，行程可只擇一景點深度散步。"
+        ]
+      },
+      {
+        id: 7,
+        date: "4/7",
+        weekday: "二",
+        title: "會津若松城 · 日中線之枝垂櫻（自駕）",
+        region: "郡山",
+        route: "郡山 →（自駕）→ 會津若松城 → 日中線之枝垂櫻 → 回郡山",
+        transport: "自駕",
+        stay: "郡山大和魯內飯店",
+        focus: ["城跡", "枝垂櫻步道", "自駕"],
+        kidNotes: [
+          "車程較長，建議安排中途休息點，讓小孩下車活動、換尿布。",
+          "城內階梯較多，推車可能需要停在外圍，以背巾或抱抱方式進入部分區域。",
+          "日中線步道可依實際日照與氣溫決定步行距離，不需要走完全程。"
+        ]
+      },
+      {
+        id: 8,
+        date: "4/8",
+        weekday: "三",
+        title: "花見山公園 · 一目千本櫻 / 船岡城址公園（自駕）",
+        region: "仙台",
+        route: "郡山 →（自駕）→ 花見山公園 → 一目千本櫻／船岡城址公園 → 仙台住宿",
+        transport: "自駕",
+        stay: "仙台相鐵飯店",
+        focus: ["經典名點", "視體力擇一深度遊"],
+        kidNotes: [
+          "兩個景點都很經典，對帶小孩的家庭來說，建議選一個重點景點，另一個當備案。",
+          "花見山山徑有坡度，推車建議只在平緩區域，山徑以抱抱或背巾為主。",
+          "車程加上步行時間較多，請預留充分彈性給小孩休息與吃東西。"
+        ]
+      },
+      {
+        id: 9,
+        date: "4/9",
+        weekday: "四",
+        title: "國營陸奧森林湖畔公園 · 藏王（自駕）",
+        region: "仙台",
+        route: "仙台 →（自駕）→ 國營陸奧森林湖畔公園 → 藏王周邊 → 回仙台",
+        transport: "自駕",
+        stay: "仙台相鐵飯店",
+        focus: ["大自然", "草地放電"],
+        kidNotes: [
+          "國營公園腹地大，適合鋪野餐墊、放風箏、球類遊戲，是小孩的天堂。",
+          "藏王山區溫度較低，要幫 1 歲與 3 歲準備帽子與風衣。",
+          "若天候不佳，可拉長在國營公園的時間，藏王當備案即可。"
+        ]
+      },
+      {
+        id: 10,
+        date: "4/10",
+        weekday: "五",
+        title: "仙台水族館 · 榴岡公園（公車）",
+        region: "仙台",
+        route: "仙台站周邊 → 仙台水族館 → 榴岡公園",
+        transport: "公車＋電車",
+        stay: "仙台相鐵飯店",
+        focus: ["室內水族館", "車站附近公園"],
+        kidNotes: [
+          "水族館是非常適合雨天或收尾行程的選擇，小孩通常很買單。",
+          "榴岡公園離車站不遠，可視小孩狀況決定停留時間。",
+          "這天建議早點回飯店整理行李，隔天就要返程。"
+        ]
+      },
+      {
+        id: 11,
+        date: "4/11",
+        weekday: "六",
+        title: "仙台市區散步 · 返程桃園",
+        region: "仙台",
+        route: "市區走走 → 1720 仙台 → 2010 桃園機場",
+        transport: "電車＋飛機",
+        stay: "— 返家日",
+        focus: ["返程日", "輕鬆散步"],
+        kidNotes: [
+          "以購物、散步、吃好吃的為主，避免安排長距離移動。",
+          "返程前再檢查推車、奶粉、尿布與哄睡用品是否都在隨身行李內。",
+          "搭機時間接近晚餐，建議在機場或上機前讓小孩先吃一點東西。"
+        ]
+      }
+    ];
+
+    // === 狀態 ===
+    let activeRegion = "all";
+    let activeDayId = itineraryData[0].id;
+
+    const dayListEl = document.getElementById("dayList");
+    const dayDetailEl = document.getElementById("dayDetail");
+
+    // 產生日列表
+    function renderDayList() {
+      dayListEl.innerHTML = "";
+      const visibleDays = itineraryData.filter(d =>
+        activeRegion === "all" ? true : d.region === activeRegion
+      );
+
+      if (visibleDays.length === 0) {
+        dayListEl.innerHTML =
+          '<div class="empty-state">此地區暫無行程，可切換其他地區。</div>';
+        return;
+      }
+
+      // 若目前選的日子不在篩選結果內，就切到第一個
+      if (!visibleDays.some(d => d.id === activeDayId)) {
+        activeDayId = visibleDays[0].id;
+      }
+
+      visibleDays.forEach(day => {
+        const div = document.createElement("div");
+        div.className =
+          "day-item" + (day.id === activeDayId ? " active" : "");
+        div.dataset.id = day.id;
+
+        div.innerHTML = `
+          <div class="day-date">Day ${day.id} · ${day.date}（${day.weekday}）</div>
+          <div class="day-title">${day.title}</div>
+          <div class="day-badges">
+            <span class="badge">${day.region}</span>
+            <span class="badge">${day.transport}</span>
+          </div>
+        `;
+        div.addEventListener("click", () => {
+          activeDayId = day.id;
+          renderDayList();
+          renderDayDetail();
+        });
+
+        dayListEl.appendChild(div);
+      });
+    }
+
+    // 產生日詳細資訊
+    function renderDayDetail() {
+      const day = itineraryData.find(d => d.id === activeDayId);
+      if (!day) return;
+      dayDetailEl.innerHTML = `
+        <div class="day-header">
+          <div class="day-header-main">
+            <h2>Day ${day.id} · ${day.date}（${day.weekday}）</h2>
+            <span class="weekday">${day.region}</span>
+          </div>
+          <div class="day-header-sub">${day.title}</div>
+        </div>
+
+        <div class="cards-grid">
+          <section class="card">
+            <h3>行程路線</h3>
+            <h4>今日規劃</h4>
+            <div class="pill-row">
+              <span class="pill highlight">${day.transport}</span>
+              <span class="pill">${day.region}</span>
+              ${day.focus
+                .map(f => `<span class="pill">${f}</span>`)
+                .join("")}
+            </div>
+            <p>${day.route}</p>
+            <div class="tag-row">
+              <span>👨‍👩‍👧‍👦 4 大 2 小（1 歲＋3 歲）</span>
+              <span>🍼 推車友善 · 可機動調整行程</span>
+            </div>
+          </section>
+
+          <section class="card">
+            <h3>住宿與親子小提醒</h3>
+            <h4>今晚住宿</h4>
+            <p>🏨 ${day.stay}</p>
+            <h4>親子提醒（以 1 歲＋3 歲為主）</h4>
+            <ul>
+              ${day.kidNotes.map(n => `<li>${n}</li>`).join("")}
+            </ul>
+          </section>
+        </div>
+      `;
+    }
+
+    // 篩選切換
+    document.querySelectorAll(".filter-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document
+          .querySelectorAll(".filter-chip")
+          .forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeRegion = chip.dataset.region;
+        renderDayList();
+        renderDayDetail();
+      });
+    });
+
+    // 初始化
+    renderDayList();
+    renderDayDetail();
+  </script>
+</body>
+</html>
